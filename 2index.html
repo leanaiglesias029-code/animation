@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Forever Scrapbook 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* ────────────────────────────────────────────── */
+  /* Your existing styles here (keep everything from before) */
+  /* Add this new style for the deleting screen */
+  #deleting-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    color: white;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: 'Comic Neue', cursive;
+  }
+  .sad-face {
+    font-size: 12rem;
+    animation: sadPulse 2s infinite alternate;
+  }
+  @keyframes sadPulse {
+    from { transform: scale(1); opacity: 0.7; }
+    to   { transform: scale(1.15); opacity: 1; }
+  }
+  /* Your other styles... */
+</style>
+</head>
+<body class="relative overflow-hidden min-h-screen">
+
+<!-- Your floating hearts + navbar + other pages stay exactly the same -->
+
+<!-- New Deleting Screen -->
+<div id="deleting-screen">
+  <div class="text-center px-6">
+    <div class="sad-face">😢💔</div>
+    <h1 class="text-5xl sm:text-7xl font-bold mt-6 mb-4">Deleting our memories...</h1>
+    <p class="text-2xl sm:text-3xl text-pink-300">Please wait a moment 🥺</p>
+  </div>
+</div>
+
+<!-- PAGE 5 (your latest version with left/right layout) -->
+<div id="page5" class="page hidden">
+  <div id="page5-container" class="min-h-[calc(100vh-80px)] flex flex-col justify-center items-center p-4">
+    <h2 class="text-5xl sm:text-7xl font-bold text-[var(--pink)] mb-10 sm:mb-16" style="font-family: 'Dancing Script', cursive;">
+      Our Monthsary 💞
+    </h2>
+
+    <div class="counter-row flex flex-wrap justify-center gap-12 sm:gap-20 max-w-4xl w-full">
+      <div class="counter-side text-center min-w-[220px]">
+        <div class="counter-number text-7xl sm:text-9xl font-bold text-[var(--pink)]" id="days">0</div>
+        <div class="counter-label text-3xl sm:text-5xl text-[var(--lilac)]">Days Together</div>
+      </div>
+
+      <div class="counter-side text-center min-w-[220px]">
+        <div class="counter-number flex items-center justify-center gap-4 text-7xl sm:text-9xl font-bold text-[var(--pink)]">
+          <span id="hours">0</span>
+          <span class="text-7xl sm:text-9xl">💗</span>
+        </div>
+        <div class="counter-label text-3xl sm:text-5xl text-[var(--lilac)]">Hours Together</div>
+      </div>
+    </div>
+
+    <button onclick="endItAll()" class="mt-16 sm:mt-24 bg-red-600 hover:bg-red-700 text-white text-xl sm:text-2xl font-bold px-12 sm:px-16 py-6 sm:py-8 rounded-3xl shadow-2xl transition">
+      End it all 💔
+    </button>
+  </div>
+</div>
+
+<!-- Love Notes panel stays the same -->
+
+<script>
+// ──────────────────────────────────────────────
+// Your existing code (hearts, showPage, render functions, data load/save, etc.)
+
+// Updated endItAll with sad deleting screen + selective clear
+function endItAll() {
+  if (!confirm("Are you 100% sure? This will delete all our photos and reset the time... but keep our notes. 💔")) {
+    return;
+  }
+
+  // Show sad deleting screen
+  const delScreen = document.getElementById('deleting-screen');
+  delScreen.style.display = 'flex';
+
+  // Simulate "deleting" delay (3 seconds)
+  setTimeout(() => {
+    // Clear photos & memories (but KEEP notes)
+    data.herPhotos = [];
+    data.myPhotos = [];
+    data.memories = [];
+
+    // Reset counter visually (though date-based, we force zero display)
+    document.getElementById('days').textContent = '0';
+    document.getElementById('hours').textContent = '0';
+
+    // Save the cleared data
+    saveData();
+
+    // Re-render cleared sections
+    renderPhotos(2);
+    renderPhotos(3);
+    renderMemories();
+
+    // Hide deleting screen
+    delScreen.style.display = 'none';
+
+    // Show final sad message (replaces whole body)
+    document.body.innerHTML = `
+      <div class="min-h-screen bg-gradient-to-b from-black to-gray-900 flex flex-col items-center justify-center text-white px-6 text-center">
+        <div class="text-8xl sm:text-10xl mb-8 animate-pulse">💔😢</div>
+        <h1 class="text-5xl sm:text-7xl font-bold mb-6">Everything is gone...</h1>
+        <p class="text-2xl sm:text-4xl mb-12 max-w-2xl">All our photos and memories have been deleted... except the words we wrote to each other 💔</p>
+        <p class="text-xl sm:text-2xl text-gray-400">Refresh the page to start over (but the photos will stay gone unless you add them again)</p>
+      </div>
+    `;
+  }, 3000); // 3-second "deleting" animation
+}
+
+// Your updateCounter function (unchanged – it will now show 0 until new date logic, but we forced visual reset)
+function updateCounter() {
+  const start = new Date('2025-10-11');
+  const now = new Date();
+  const diffMs = now - start;
+  const totalDays = Math.floor(diffMs / 86400000);
+  const totalHours = Math.floor(diffMs / 3600000);
+  document.getElementById('days').textContent = totalDays;
+  document.getElementById('hours').textContent = totalHours;
+}
+
+// In your window.onload, make sure you call render functions after loadData
+window.onload = () => {
+  loadData();
+  renderPhotos(2); renderPhotos(3);
+  renderMemories(); renderNotes();
+  document.getElementById('herBio').value = data.herBio;
+  document.getElementById('myBio').value = data.myBio;
+  showPage(1);
+  updateCounter();
+  setInterval(updateCounter, 60000);
+};
+</script>
+</body>
+</html>
