@@ -1,43 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Our Forever Scrapbook 💕</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<style>
-  /* ────────────────────────────────────────────── */
-  /* Your existing styles here (keep everything from before) */
-  /* Add this new style for the deleting screen */
-  #deleting-screen {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    color: white;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    font-family: 'Comic Neue', cursive;
-  }
-  .sad-face {
-    font-size: 12rem;
-    animation: sadPulse 2s infinite alternate;
-  }
-  @keyframes sadPulse {
-    from { transform: scale(1); opacity: 0.7; }
-    to   { transform: scale(1.15); opacity: 1; }
-  }
-  /* Your other styles... */
-</style>
+  <meta charset="UTF-8">
+  <title>Our Forever Scrapbook 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+
+    :root {
+      --pink: #ec4899;
+      --lilac: #c084fc;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='%23ff69b4'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") 16 16, auto;
+      background: #fff0f5;
+      margin: 0;
+    }
+
+    .heart-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      opacity: 0.6;
+      animation: floatHeart 15s linear infinite;
+      color: #ff69b4;
+    }
+    @keyframes floatHeart {
+      0%   { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    .page {
+      transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    }
+    .polaroid {
+      background: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      transform: rotate(-3deg);
+      padding: 15px;
+      border: 10px solid #fff;
+      width: 240px;
+      transition: transform 0.4s;
+    }
+    .polaroid:hover {
+      transform: rotate(2deg) scale(1.05);
+    }
+
+    .note {
+      background: #fff9c4;
+      box-shadow: 5px 5px 0 #00000020;
+      padding: 15px;
+      transform: rotate(2deg);
+    }
+
+    #deleting-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      color: white;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      font-family: 'Comic Neue', cursive;
+    }
+    .sad-face {
+      font-size: 12rem;
+      animation: sadPulse 2s infinite alternate;
+    }
+    @keyframes sadPulse {
+      from { transform: scale(1);   opacity: 0.7; }
+      to   { transform: scale(1.15); opacity: 1;   }
+    }
+  </style>
 </head>
-<body class="relative overflow-hidden min-h-screen">
+<body class="min-h-screen relative overflow-hidden">
 
-<!-- Your floating hearts + navbar + other pages stay exactly the same -->
+<!-- Floating hearts -->
+<div class="heart-bg" id="hearts"></div>
 
-<!-- New Deleting Screen -->
+<!-- Deleting overlay -->
 <div id="deleting-screen">
   <div class="text-center px-6">
     <div class="sad-face">😢💔</div>
@@ -46,106 +100,310 @@
   </div>
 </div>
 
-<!-- PAGE 5 (your latest version with left/right layout) -->
-<div id="page5" class="page hidden">
-  <div id="page5-container" class="min-h-[calc(100vh-80px)] flex flex-col justify-center items-center p-4">
-    <h2 class="text-5xl sm:text-7xl font-bold text-[var(--pink)] mb-10 sm:mb-16" style="font-family: 'Dancing Script', cursive;">
-      Our Monthsary 💞
-    </h2>
-
-    <div class="counter-row flex flex-wrap justify-center gap-12 sm:gap-20 max-w-4xl w-full">
-      <div class="counter-side text-center min-w-[220px]">
-        <div class="counter-number text-7xl sm:text-9xl font-bold text-[var(--pink)]" id="days">0</div>
-        <div class="counter-label text-3xl sm:text-5xl text-[var(--lilac)]">Days Together</div>
-      </div>
-
-      <div class="counter-side text-center min-w-[220px]">
-        <div class="counter-number flex items-center justify-center gap-4 text-7xl sm:text-9xl font-bold text-[var(--pink)]">
-          <span id="hours">0</span>
-          <span class="text-7xl sm:text-9xl">💗</span>
-        </div>
-        <div class="counter-label text-3xl sm:text-5xl text-[var(--lilac)]">Hours Together</div>
-      </div>
+<!-- Navbar -->
+<nav class="bg-white/80 backdrop-blur-md shadow-lg fixed top-0 w-full z-50 border-b-4 border-pink-300">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="text-3xl font-bold text-pink-500 flex items-center gap-2">
+      💕 Our Scrapbook
     </div>
+    <div class="flex gap-8 text-xl font-bold text-pink-600">
+      <button onclick="showPage(1)" class="hover:text-pink-400 transition">Home</button>
+      <button onclick="showPage(2)" class="hover:text-pink-400 transition">About Her</button>
+      <button onclick="showPage(3)" class="hover:text-pink-400 transition">About Me</button>
+      <button onclick="showPage(4)" class="hover:text-pink-400 transition">Our Memories</button>
+      <button onclick="showPage(5)" class="hover:text-pink-400 transition">Our Forever</button>
+    </div>
+  </div>
+</nav>
 
-    <button onclick="endItAll()" class="mt-16 sm:mt-24 bg-red-600 hover:bg-red-700 text-white text-xl sm:text-2xl font-bold px-12 sm:px-16 py-6 sm:py-8 rounded-3xl shadow-2xl transition">
-      End it all 💔
-    </button>
+<div class="pt-24 max-w-6xl mx-auto px-6 pb-20">
+
+  <!-- PAGE 1 - Home -->
+  <div id="page1" class="page text-center py-20">
+    <h1 class="text-7xl sm:text-8xl font-bold text-pink-500 mb-6 tracking-widest" style="font-family: 'Dancing Script', cursive;">
+      To My Forever Love 💖
+    </h1>
+    <p class="text-2xl sm:text-3xl text-pink-400">October 11, 2025 — the day my world became perfect</p>
+    <div class="mt-16 text-6xl">✨❤️✨</div>
+  </div>
+
+  <!-- PAGE 2 - About Her -->
+  <div id="page2" class="page hidden">
+    <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">About My Babygirl 💕</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="herPhotos"></div>
+    <div class="mt-12">
+      <textarea id="herBio" class="w-full h-40 p-6 rounded-3xl border-4 border-pink-300 text-xl resize-none" placeholder="Write something sweet about her..."></textarea>
+      <button onclick="saveBio(2)" class="mt-4 bg-pink-500 text-white px-8 py-3 rounded-full font-bold">Save Note 💌</button>
+    </div>
+    <input type="file" id="herUpload" multiple accept="image/*" class="hidden" onchange="uploadPhotos(2)">
+    <button onclick="document.getElementById('herUpload').click()" class="mt-8 bg-white border-4 border-pink-400 text-pink-500 px-10 py-4 rounded-3xl font-bold">Add her photos 📸</button>
+  </div>
+
+  <!-- PAGE 3 - About Me -->
+  <div id="page3" class="page hidden">
+    <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">About Your Partner 🥰</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="myPhotos"></div>
+    <div class="mt-12">
+      <textarea id="myBio" class="w-full h-40 p-6 rounded-3xl border-4 border-pink-300 text-xl resize-none" placeholder="Write something sweet about me..."></textarea>
+      <button onclick="saveBio(3)" class="mt-4 bg-pink-500 text-white px-8 py-3 rounded-full font-bold">Save Note 💌</button>
+    </div>
+    <input type="file" id="myUpload" multiple accept="image/*" class="hidden" onchange="uploadPhotos(3)">
+    <button onclick="document.getElementById('myUpload').click()" class="mt-8 bg-white border-4 border-pink-400 text-pink-500 px-10 py-4 rounded-3xl font-bold">Add my photos 📸</button>
+  </div>
+
+  <!-- PAGE 4 - Memories -->
+  <div id="page4" class="page hidden">
+    <h2 class="text-5xl font-bold text-center text-pink-500 mb-8">Our Memories 📷</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8" id="memoryGrid"></div>
+    
+    <div class="mt-12 bg-white p-8 rounded-3xl shadow-xl border-4 border-pink-300">
+      <h3 class="text-3xl font-bold text-pink-500 mb-6">Add a new memory</h3>
+      <input type="file" id="memoryUpload" accept="image/*" class="mb-6 block w-full text-lg">
+      <input id="memoryCaption" type="text" placeholder="Where & when?" class="w-full p-4 rounded-2xl border-4 border-pink-300 text-lg mb-6">
+      <button onclick="addMemory()" class="bg-pink-500 text-white px-12 py-4 rounded-3xl font-bold text-xl">Stick it in the scrapbook 💖</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 - Forever Counter -->
+  <div id="page5" class="page hidden">
+    <div class="min-h-[calc(100vh-120px)] flex flex-col justify-center items-center p-4">
+      <h2 class="text-5xl sm:text-7xl font-bold text-pink-500 mb-10 sm:mb-16" style="font-family: 'Dancing Script', cursive;">
+        Our Monthsary 10/11/2025 💞
+      </h2>
+
+      <div class="flex flex-wrap justify-center gap-12 sm:gap-20 max-w-4xl w-full">
+        <div class="text-center min-w-[220px]">
+          <div class="text-7xl sm:text-9xl font-bold text-pink-600" id="days">0</div>
+          <div class="text-3xl sm:text-5xl text-purple-400">Days Together</div>
+        </div>
+
+        <div class="text-center min-w-[220px]">
+          <div class="flex items-center justify-center gap-4 text-7xl sm:text-9xl font-bold text-pink-600">
+            <span id="hours">0</span>
+            <span class="text-7xl sm:text-9xl">💗</span>
+          </div>
+          <div class="text-3xl sm:text-5xl text-purple-400">Hours Together</div>
+        </div>
+      </div>
+
+      <button onclick="endItAll()" class="mt-16 sm:mt-24 bg-red-600 hover:bg-red-700 text-white text-xl sm:text-2xl font-bold px-12 sm:px-16 py-6 sm:py-8 rounded-3xl shadow-2xl transition">
+        End it all 💔
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Love Notes Panel -->
+<div class="fixed bottom-8 right-8 bg-white border-4 border-pink-400 rounded-3xl p-6 shadow-2xl max-w-xs sm:max-w-sm z-40">
+  <h4 class="font-bold text-pink-500 text-xl mb-4">Love Notes 💌</h4>
+  <div id="notesList" class="space-y-4 max-h-80 overflow-y-auto"></div>
+  <div class="mt-6 flex gap-3">
+    <input id="newNote" placeholder="Write a cute note..." class="flex-1 border-4 border-pink-300 rounded-2xl px-4 py-3">
+    <button onclick="addNote()" class="bg-pink-500 text-white px-6 sm:px-8 rounded-2xl">Send ❤️</button>
   </div>
 </div>
 
-<!-- Love Notes panel stays the same -->
-
 <script>
-// ──────────────────────────────────────────────
-// Your existing code (hearts, showPage, render functions, data load/save, etc.)
+// ─── Data & Storage ────────────────────────────────────────
+let data = {
+  herPhotos: [],
+  myPhotos: [],
+  memories: [],
+  herBio: "She is the most beautiful, kind, and perfect girl in the world ❤️",
+  myBio: "I'm the luckiest guy alive because she chose me 🥹",
+  notes: []
+};
 
-// Updated endItAll with sad deleting screen + selective clear
-function endItAll() {
-  if (!confirm("Are you 100% sure? This will delete all our photos and reset the time... but keep our notes. 💔")) {
-    return;
-  }
-
-  // Show sad deleting screen
-  const delScreen = document.getElementById('deleting-screen');
-  delScreen.style.display = 'flex';
-
-  // Simulate "deleting" delay (3 seconds)
-  setTimeout(() => {
-    // Clear photos & memories (but KEEP notes)
-    data.herPhotos = [];
-    data.myPhotos = [];
-    data.memories = [];
-
-    // Reset counter visually (though date-based, we force zero display)
-    document.getElementById('days').textContent = '0';
-    document.getElementById('hours').textContent = '0';
-
-    // Save the cleared data
-    saveData();
-
-    // Re-render cleared sections
-    renderPhotos(2);
-    renderPhotos(3);
-    renderMemories();
-
-    // Hide deleting screen
-    delScreen.style.display = 'none';
-
-    // Show final sad message (replaces whole body)
-    document.body.innerHTML = `
-      <div class="min-h-screen bg-gradient-to-b from-black to-gray-900 flex flex-col items-center justify-center text-white px-6 text-center">
-        <div class="text-8xl sm:text-10xl mb-8 animate-pulse">💔😢</div>
-        <h1 class="text-5xl sm:text-7xl font-bold mb-6">Everything is gone...</h1>
-        <p class="text-2xl sm:text-4xl mb-12 max-w-2xl">All our photos and memories have been deleted... except the words we wrote to each other 💔</p>
-        <p class="text-xl sm:text-2xl text-gray-400">Refresh the page to start over (but the photos will stay gone unless you add them again)</p>
-      </div>
-    `;
-  }, 3000); // 3-second "deleting" animation
+function loadData() {
+  const saved = localStorage.getItem('scrapbookData');
+  if (saved) data = JSON.parse(saved);
 }
 
-// Your updateCounter function (unchanged – it will now show 0 until new date logic, but we forced visual reset)
+function saveData() {
+  localStorage.setItem('scrapbookData', JSON.stringify(data));
+}
+
+// ─── Floating Hearts ───────────────────────────────────────
+function createHearts() {
+  const container = document.getElementById('hearts');
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['❤️','💗','💖','💕','💞'][Math.floor(Math.random()*5)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    heart.style.animationDelay = '-' + Math.random() * 20 + 's';
+    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+    container.appendChild(heart);
+  }
+}
+
+// ─── Page Navigation ───────────────────────────────────────
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page'+n).classList.remove('hidden');
+}
+
+// ─── Photos ────────────────────────────────────────────────
+function renderPhotos(section) {
+  const container = document.getElementById(section === 2 ? 'herPhotos' : 'myPhotos');
+  container.innerHTML = '';
+  const photos = section === 2 ? data.herPhotos : data.myPhotos;
+  
+  photos.forEach(src => {
+    const div = document.createElement('div');
+    div.className = 'polaroid mx-auto';
+    div.innerHTML = `<img src="${src}" class="w-full rounded-2xl">`;
+    container.appendChild(div);
+  });
+}
+
+function uploadPhotos(section) {
+  const input = document.getElementById(section === 2 ? 'herUpload' : 'myUpload');
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      if (section === 2) data.herPhotos.push(e.target.result);
+      else data.myPhotos.push(e.target.result);
+      saveData();
+      renderPhotos(section);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ─── Bios ──────────────────────────────────────────────────
+function saveBio(section) {
+  const ta = document.getElementById(section === 2 ? 'herBio' : 'myBio');
+  if (section === 2) data.herBio = ta.value;
+  else data.myBio = ta.value;
+  saveData();
+  alert("Note saved with all my love 💕");
+}
+
+// ─── Memories ──────────────────────────────────────────────
+function renderMemories() {
+  const grid = document.getElementById('memoryGrid');
+  grid.innerHTML = '';
+  data.memories.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'polaroid mx-auto';
+    div.innerHTML = `
+      <img src="${m.src}" class="w-full rounded-2xl">
+      <div class="text-center mt-4 text-pink-500 font-bold">${m.caption}</div>
+      <div class="text-xs text-center text-gray-400">${m.date}</div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function addMemory() {
+  const fileInput = document.getElementById('memoryUpload');
+  const captionEl = document.getElementById('memoryCaption');
+  const caption = captionEl.value.trim() || "Our moment 💕";
+  
+  if (!fileInput.files[0]) return alert("Please choose a photo first 🥺");
+  
+  const reader = new FileReader();
+  reader.onload = e => {
+    data.memories.push({
+      src: e.target.result,
+      caption,
+      date: new Date().toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})
+    });
+    saveData();
+    renderMemories();
+    fileInput.value = '';
+    captionEl.value = '';
+    alert("Memory added to our scrapbook! 📸");
+  };
+  reader.readAsDataURL(fileInput.files[0]);
+}
+
+// ─── Notes ─────────────────────────────────────────────────
+function renderNotes() {
+  const list = document.getElementById('notesList');
+  list.innerHTML = '';
+  data.notes.forEach(note => {
+    const div = document.createElement('div');
+    div.className = 'note text-lg';
+    div.innerHTML = `<p>${note.text}</p><div class="text-xs text-right text-pink-400 mt-2">${note.date}</div>`;
+    list.appendChild(div);
+  });
+}
+
+function addNote() {
+  const input = document.getElementById('newNote');
+  if (!input.value.trim()) return;
+  data.notes.unshift({
+    text: input.value.trim(),
+    date: new Date().toLocaleDateString()
+  });
+  saveData();
+  renderNotes();
+  input.value = '';
+}
+
+// ─── Counter ───────────────────────────────────────────────
 function updateCounter() {
   const start = new Date('2025-10-11');
   const now = new Date();
   const diffMs = now - start;
-  const totalDays = Math.floor(diffMs / 86400000);
-  const totalHours = Math.floor(diffMs / 3600000);
-  document.getElementById('days').textContent = totalDays;
-  document.getElementById('hours').textContent = totalHours;
+  const days = Math.floor(diffMs / 86400000);
+  const hours = Math.floor(diffMs / 3600000);
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
 }
 
-// In your window.onload, make sure you call render functions after loadData
+// ─── Delete Everything ─────────────────────────────────────
+function endItAll() {
+  if (!confirm("Are you 100% sure? This will delete all photos & memories (but keep love notes). 💔")) return;
+
+  const delScreen = document.getElementById('deleting-screen');
+  delScreen.style.display = 'flex';
+
+  setTimeout(() => {
+    data.herPhotos = [];
+    data.myPhotos = [];
+    data.memories = [];
+
+    saveData();
+
+    renderPhotos(2);
+    renderPhotos(3);
+    renderMemories();
+
+    delScreen.style.display = 'none';
+
+    document.body.innerHTML = `
+      <div class="min-h-screen bg-gradient-to-b from-black to-gray-900 flex flex-col items-center justify-center text-white px-6 text-center">
+        <div class="text-8xl sm:text-10xl mb-8 animate-pulse">💔😢</div>
+        <h1 class="text-5xl sm:text-7xl font-bold mb-6">Everything is gone...</h1>
+        <p class="text-2xl sm:text-4xl mb-12 max-w-2xl">All photos and memories have been deleted... except the words we wrote to each other 💔</p>
+        <p class="text-xl sm:text-2xl text-gray-400">Refresh the page to start over</p>
+      </div>
+    `;
+  }, 2800);
+}
+
+// ─── Init ──────────────────────────────────────────────────
 window.onload = () => {
   loadData();
-  renderPhotos(2); renderPhotos(3);
-  renderMemories(); renderNotes();
+  createHearts();
+  
+  renderPhotos(2);
+  renderPhotos(3);
+  renderMemories();
+  renderNotes();
+  
   document.getElementById('herBio').value = data.herBio;
   document.getElementById('myBio').value = data.myBio;
+  
   showPage(1);
   updateCounter();
   setInterval(updateCounter, 60000);
 };
 </script>
 </body>
-</html>
+</html>s
